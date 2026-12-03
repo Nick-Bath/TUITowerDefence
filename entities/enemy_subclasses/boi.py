@@ -63,7 +63,7 @@ class Boi(Enemy):
 	def update_projectiles(self, clock):
 		to_remove = []
 		for projectile in self.projectiles:
-			if distance(projectile.position, self.position) == 0:
+			if distance(projectile.position, self.position) <= 1:
 				self._audio.play(projectile.sound)
 				self.lose_hp(projectile.damage)
 				to_remove.append(projectile)

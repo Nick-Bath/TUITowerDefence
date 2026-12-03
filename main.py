@@ -121,7 +121,7 @@ def main(window: curses.window, audio: SoundManager):
 				if game_state == GameState.RESTART or game_state == GameState.GAME_OVER:
 					break
 			elif key in movement_keys:
-				player.move(system.playerMovement(key))
+				player.move(system.playerMovement(key), system, WINDOW_MIN_SIZE)
 			#build given build menu is open
 			elif key == "b" and build_menu_active == True:
 				build_menu_active = False
