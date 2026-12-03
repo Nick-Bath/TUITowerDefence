@@ -72,7 +72,7 @@ class Render:
 		system.window.addstr(player.position[0], player.position[1], player.sprite)
 		# Error?
 		if len(error_message) > 0:
-			system.window.addstr(0, (WINDOW_MIN_SIZE[1]//2) - (len(error_message) // 2), error_message)
+			system.window.addstr((system.max_positions[0] - WINDOW_MIN_SIZE[0]) // 2 + 2, (system.max_positions[1] // 2) - len(error_message) // 2, error_message)
 
 
 	
