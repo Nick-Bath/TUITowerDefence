@@ -39,9 +39,9 @@ class Player:
 		self.__hp -= 10
 
 	def move(self, direction, system, WINDOW_MIN_SIZE):
-		if (self.position[0] + direction[0] < (system.max_positions[0] - WINDOW_MIN_SIZE[0]) // 2 + 1 or
-			self.position[1] + direction[1] < (system.max_positions[1] - WINDOW_MIN_SIZE[1]) // 2 or
-			self.position[0] + direction[0] > (system.max_positions[0] + WINDOW_MIN_SIZE[0]) // 2 - 1 or
-			self.position[1] + direction[1] > (system.max_positions[1] + WINDOW_MIN_SIZE[1]) // 2 - 2):
+		if (self.position[0] + direction[0] * self.VERTICAL_CURSOR_SPEED < (system.max_positions[0] - WINDOW_MIN_SIZE[0]) // 2 + 1 or
+			self.position[1] + direction[1] * self.HORIZONTAL_CURSOR_SPEED< (system.max_positions[1] - WINDOW_MIN_SIZE[1]) // 2 or
+			self.position[0] + direction[0] * self.VERTICAL_CURSOR_SPEED > (system.max_positions[0] + WINDOW_MIN_SIZE[0]) // 2 - 1 or
+			self.position[1] + direction[1] * self.HORIZONTAL_CURSOR_SPEED > (system.max_positions[1] + WINDOW_MIN_SIZE[1]) // 2 - 2):
 			return
 		self.__position = (self.__position[0] + direction[0] * self.VERTICAL_CURSOR_SPEED, self.__position[1] + direction[1] * self.HORIZONTAL_CURSOR_SPEED)
